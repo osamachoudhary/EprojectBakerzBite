@@ -1,0 +1,588 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Special Offers | Bakerz Bite</title>
+
+    <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/Style.css">
+
+    <style>
+
+        body {
+            background: #fffaf3;
+            font-family: Arial, sans-serif;
+        }
+
+        /* PAGE BANNER */
+
+        .offer-banner {
+            background: linear-gradient(
+                rgba(45, 25, 15, 0.75),
+                rgba(45, 25, 15, 0.75)
+            ),
+            url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1400');
+
+            background-size: cover;
+            background-position: center;
+            padding: 90px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .offer-banner h1 {
+            font-size: 48px;
+            font-weight: 800;
+        }
+
+        .offer-banner span {
+            color: #ffbd32;
+        }
+
+        /* OFFER CARDS */
+
+        .offer-card {
+            border: none;
+            border-radius: 18px;
+            overflow: hidden;
+            background: white;
+            transition: 0.3s;
+            height: 100%;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+
+        .offer-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+        }
+
+        .discount {
+            background: #b77932;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .offer-card h3 {
+            color: #542f1d;
+            font-weight: bold;
+        }
+
+        .offer-price {
+            color: #b77932;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .offer-btn {
+            background: #633b25;
+            color: white;
+            border-radius: 25px;
+            padding: 10px 25px;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .offer-btn:hover {
+            background: #b77932;
+            color: white;
+        }
+
+        /* OFFER INFO */
+
+        .offer-info {
+            background: #542f1d;
+            color: white;
+            border-radius: 18px;
+            padding: 35px;
+        }
+
+        .offer-info h2 {
+            color: #ffbd32;
+        }
+
+        @media(max-width: 576px) {
+
+            .offer-banner h1 {
+                font-size: 34px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="header-container">
+
+            <div class="logo-area">
+
+                <div class="logo">
+
+                    <img src="../Images/logo.png"
+                         alt="Bakerz Bite Logo"
+                         class="rounded-circle"
+                         width="45"
+                         height="45">
+
+                </div>
+
+                <div class="brand">
+
+                    <h1>Bakerz Bite</h1>
+                    <p>Where smiles are served daily.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="nav-container">
+
+            <a href="index.html">Home</a>
+            <a href="meun.html">Menu</a>
+            <a href="#merchandise">Merchandise</a>
+            <a href="offers.html">Offers</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#feedback">Feedback</a>
+            <a href="#about">About & Contact</a>
+            <a href="#faq">FAQ</a>
+            <a href="#sitemap">Site Map</a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- PAGE BANNER -->
+
+    <section class="offer-banner">
+
+        <h1>
+            Special <span>Offers</span>
+        </h1>
+
+        <p class="fs-5 mt-3">
+            Sweet Deals, Special Moments!
+        </p>
+
+        <p>
+            Enjoy delicious bakery treats at amazing prices.
+        </p>
+
+    </section>
+
+
+    <!-- OFFERS SECTION -->
+
+    <section class="py-5">
+
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <h6 style="color:#b77932; letter-spacing:4px;">
+                    LIMITED TIME DEALS
+                </h6>
+
+                <h1 style="color:#542f1d; font-weight:800;">
+                    Explore Our Offers
+                </h1>
+
+                <p class="text-muted">
+                    Enjoy your favourite treats with exciting deals.
+                </p>
+
+            </div>
+
+
+            <div class="row g-4">
+
+
+                <!-- OFFER 1 -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card offer-card shadow-sm">
+
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500"
+                             alt="Chocolate Cake">
+
+                        <div class="card-body p-4 text-center">
+
+                            <span class="discount">20% OFF</span>
+
+                            <h3 class="mt-3">
+                                Chocolate Cake
+                            </h3>
+
+                            <p class="text-muted">
+                                Enjoy our delicious chocolate cake
+                                with rich creamy frosting.
+                            </p>
+
+                            <p class="offer-price">
+                                Rs. 960
+                                <del class="text-muted fs-6">Rs. 1200</del>
+                            </p>
+
+                            <a href="meun.html" class="offer-btn">
+                                Order Now
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- OFFER 2 -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card offer-card shadow-sm">
+
+                        <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500"
+                             alt="Cupcakes">
+
+                        <div class="card-body p-4 text-center">
+
+                            <span class="discount">BUY 2 GET 1</span>
+
+                            <h3 class="mt-3">
+                                Cupcakes Deal
+                            </h3>
+
+                            <p class="text-muted">
+                                Buy two delicious cupcakes
+                                and get one extra cupcake.
+                            </p>
+
+                            <p class="offer-price">
+                                Rs. 500
+                            </p>
+
+                            <a href="meun.html" class="offer-btn">
+                                Order Now
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- OFFER 3 -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card offer-card shadow-sm">
+
+                        <img src="https://images.unsplash.com/photo-1601303516534-2e0c5c2f8f3e?w=500"
+                             alt="Gulab Jamun">
+
+                        <div class="card-body p-4 text-center">
+
+                            <span class="discount">15% OFF</span>
+
+                            <h3 class="mt-3">
+                                Gulab Jamun
+                            </h3>
+
+                            <p class="text-muted">
+                                Enjoy soft and juicy traditional
+                                Gulab Jamun with your family.
+                            </p>
+
+                            <p class="offer-price">
+                                Rs. 212
+                                <del class="text-muted fs-6">Rs. 250</del>
+                            </p>
+
+                            <a href="meun.html" class="offer-btn">
+                                Order Now
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- OFFER 4 -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card offer-card shadow-sm">
+
+                        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500"
+                             alt="Pastries">
+
+                        <div class="card-body p-4 text-center">
+
+                            <span class="discount">10% OFF</span>
+
+                            <h3 class="mt-3">
+                                Fresh Pastries
+                            </h3>
+
+                            <p class="text-muted">
+                                Fresh and tasty pastries
+                                for your sweet cravings.
+                            </p>
+
+                            <p class="offer-price">
+                                Rs. 180
+                                <del class="text-muted fs-6">Rs. 200</del>
+                            </p>
+
+                            <a href="meun.html" class="offer-btn">
+                                Order Now
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- OFFER 5 -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card offer-card shadow-sm">
+
+                        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500"
+                             alt="Samosa">
+
+                        <div class="card-body p-4 text-center">
+
+                            <span class="discount">SPECIAL DEAL</span>
+
+                            <h3 class="mt-3">
+                                Samosa Deal
+                            </h3>
+
+                            <p class="text-muted">
+                                Enjoy crispy and spicy samosas
+                                with your evening tea.
+                            </p>
+
+                            <p class="offer-price">
+                                Rs. 50
+                                <del class="text-muted fs-6">Rs. 60</del>
+                            </p>
+
+                            <a href="meun.html" class="offer-btn">
+                                Order Now
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- OFFER 6 -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card offer-card shadow-sm">
+
+                        <img src="https://images.unsplash.com/photo-1571506165871-ee72a35bc9d4?w=500"
+                             alt="Ladoo">
+
+                        <div class="card-body p-4 text-center">
+
+                            <span class="discount">FAMILY DEAL</span>
+
+                            <h3 class="mt-3">
+                                Ladoo Special
+                            </h3>
+
+                            <p class="text-muted">
+                                Celebrate your special moments
+                                with delicious traditional sweets.
+                            </p>
+
+                            <p class="offer-price">
+                                Rs. 225
+                                <del class="text-muted fs-6">Rs. 250</del>
+                            </p>
+
+                            <a href="meun.html" class="offer-btn">
+                                Order Now
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- OFFER INFORMATION -->
+
+    <section class="container mb-5">
+
+        <div class="offer-info text-center">
+
+            <h2>Don't Miss Our Sweet Deals!</h2>
+
+            <p class="mt-3">
+                Explore our menu and enjoy your favourite
+                bakery products with special offers.
+            </p>
+
+            <a href="meun.html"
+               class="btn btn-warning rounded-pill px-4 mt-3">
+
+                Explore Full Menu →
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROFESSIONAL FOOTER -->
+
+<footer style="background:#382116; color:#fff; padding:55px 0 0;">
+
+    <div class="container">
+
+        <div class="row g-4 pb-4">
+
+            <!-- BRAND -->
+            <div class="col-md-4">
+
+                <h2 style="color:#e6ad55; font-weight:800;">
+                    Bakerz Bite
+                </h2>
+
+                <p style="color:#d5c4b7; line-height:1.8;">
+                    Where smiles are served daily.
+                    Enjoy fresh cakes, delicious sweets
+                    and amazing bakery products.
+                </p>
+
+            </div>
+
+
+            <!-- QUICK LINKS -->
+            <div class="col-md-4">
+
+                <h5 style="color:#e6ad55;">Quick Links</h5>
+
+                <ul class="list-unstyled" style="line-height:2.2;">
+
+                    <li><a href="index.html" style="color:#fff; text-decoration:none;">Home</a></li>
+
+                    <li><a href="menu.html" style="color:#fff; text-decoration:none;">Our Menu</a></li>
+
+                    <li><a href="#offers" style="color:#fff; text-decoration:none;">Special Offers</a></li>
+
+                    <li><a href="#gallery" style="color:#fff; text-decoration:none;">Gallery</a></li>
+
+                    <li><a href="#about" style="color:#fff; text-decoration:none;">Contact Us</a></li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- CONTACT -->
+            <div class="col-md-4">
+
+                <h5 style="color:#e6ad55;">Contact Us</h5>
+
+                <p style="color:#d5c4b7;">
+                    <strong>Address:</strong> Your Bakery Address
+                </p>
+
+                <p style="color:#d5c4b7;">
+                    <strong>Phone:</strong> 03282958028
+                </p>
+
+                <p style="color:#d5c4b7;">
+                    <strong>Email:</strong> your@email.com
+                </p>
+
+                <h6 style="color:#e6ad55;">
+                    Follow Us
+                </h6>
+
+                <a href="#" class="btn btn-sm btn-warning me-2">
+                    Facebook
+                </a>
+
+                <a href="#" class="btn btn-sm btn-warning">
+                    Instagram
+                </a>
+
+            </div>
+
+        </div>
+
+        <hr style="border-color:#80634f;">
+
+        <!-- COPYRIGHT -->
+        <div class="text-center py-3">
+
+            <p style="color:#d5c4b7; margin:0;">
+                © 2026 Bakerz Bite. All Rights Reserved.
+            </p>
+
+            <small style="color:#e6ad55;">
+                Made with Love ❤️ for Sweet Moments
+            </small>
+
+        </div>
+
+    </div>
+
+</footer>
+
+    <script src="../assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
