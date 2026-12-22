@@ -39,12 +39,70 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
             <a href="offers.html">Offers</a>
             <a href="gallery.html">Gallery</a>
             <a href="feedback.html">Feedback</a>
-            <a href="about">About & Contact</a>
+            <a href="about&contact.html">About & Contact</a>
             <a href="faq">FAQ</a>
-            <a href="sitemap">Site Map</a>
+            <a href="sitemap.html">Site Map</a>
+            <!-- Spin & Win Gift Icon -->
+        <a href="#" class="gift-nav"
+           data-bs-toggle="modal"
+           data-bs-target="#spinModal">
+            <i class="bi bi-gift-fill"></i>
+            Spin & Win
+        </a>
 
         </div>
     </nav>
+
+<!-- Spin & Win Popup -->
+<div class="modal fade" id="spinModal" tabindex="-1"
+     aria-labelledby="spinModalLabel" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content spin-popup">
+
+            <button type="button" class="btn-close"
+                data-bs-dismiss="modal" aria-label="Close"></button>
+
+            <div class="modal-body text-center">
+
+                <div class="gift-heading">
+                    <i class="bi bi-gift-fill"></i>
+                    <span>BAKERZ BITE REWARDS</span>
+                </div>
+
+                <h2 id="spinModalLabel">Spin & Win!</h2>
+
+                <p>One spin, one sweet surprise!</p>
+
+<div class="wheel-container">
+    <img src="../Images/spinwheel.png"
+         alt="Bakerz Bite Spin Wheel"
+         id="spinWheel">
+</div>
+
+                <button id="spinBtn" class="spin-btn">
+                    <i class="bi bi-stars"></i> SPIN NOW
+                </button>
+
+                <div id="spinResult" class="spin-result">
+                    Your lucky reward is waiting!
+                </div>
+
+                <div id="couponBox" style="display:none;">
+                    <p class="coupon-text">
+                        Your Coupon:
+                        <strong id="couponCode"></strong>
+                    </p>
+                    <button id="copyCoupon" class="copy-btn">
+                        <i class="bi bi-copy"></i> Copy Coupon
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
     <!-- slider -->
     <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
   <div class="carousel-indicators">
@@ -54,17 +112,17 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
   </div>
   <div class="carousel-inner">
     <div class="carousel-item active">
-      <img src="../Images/Welcome Banner.png"
+      <img src="../Images/banner.png"
      class="d-block w-100"
      style="height: 450px; object-fit: cover; object-position: center;"
      alt="Bakery">
       <div class="carousel-caption d-none d-md-block">
-        <h5>First slide label</h5>
-        <p>Some representative placeholder content for the first slide.</p>
+        <h5>Delicious Chocolate Cake</h5>
+        <p>Where Every Bite Brings Happiness!.</p>
       </div>
     </div>
     <div class="carousel-item">
-      <img src="../Images/slider02.png"
+      <img src="../Images/ChocolateCake.webp"
      class="d-block w-100"
      style="height: 450px; object-fit: cover; object-position: center;"
      alt="Bakery">
@@ -92,8 +150,40 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
     <span class="carousel-control-next-icon" aria-hidden="true"></span>
     <span class="visually-hidden">Next</span>
   </button>
-</div>
+</div> 
 
+    <!-- Bakery Promo Video -->
+
+<!-- Premium Bakery Video Section -->
+<section class="bakery-showcase">
+    <div class="showcase-content">
+
+        <span class="showcase-tag">
+            <i class="bi bi-stars"></i> FRESHLY MADE WITH LOVE
+        </span>
+
+        <h2>Sweet Moments, <span>Fresh Memories!</span></h2>
+
+        <p>
+            Discover the taste of happiness with our freshly baked
+            cakes, delicious sweets and delightful treats.
+        </p>
+
+        <div class="showcase-video">
+            <video controls autoplay muted loop playsinline>
+                <source src="../Images/bakers-bite-promo.mp4" type="video/mp4">
+                Your browser does not support video.
+            </video>
+        </div>
+
+        <a href="meun.html" class="showcase-btn">
+            Explore Our Menu <i class="bi bi-arrow-right"></i>
+        </a>
+
+    </div>
+</section>
+
+    
 <!-- BEST SELLERS SECTION -->
 
 <section class="py-5" style="background:#fffaf3;">
@@ -548,6 +638,8 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
 
 </footer>
 
-   <script src="../assets/bootstrap/js/bootstrap.bundle.min.js"></script> 
+   <script src="../assets/bootstrap/js/bootstrap.bundle.min.js">
+    
+   </script> 
 </body>
 </html>
