@@ -1,0 +1,560 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FAQ | Bakerz Bite</title>
+
+    <link rel="stylesheet" href="../assets/Style.css">
+    <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+
+/* FAQ Hero */
+
+.faq-hero {
+    background: linear-gradient(135deg, #32170f, #704126);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.faq-hero h2 {
+    font-size: 43px;
+    font-weight: 800;
+}
+
+.faq-hero span {
+    color: #e8bd70;
+}
+
+.faq-hero p {
+    color: #eadbd1;
+}
+
+/* FAQ Section */
+
+.faq-section {
+    background: #fffaf3;
+    padding: 70px 20px;
+}
+
+.faq-heading {
+    color: #542817;
+    font-size: 35px;
+    font-weight: 800;
+}
+
+.faq-subtitle {
+    color: #777;
+    margin-bottom: 35px;
+}
+
+.faq-accordion {
+    max-width: 850px;
+    margin: auto;
+}
+
+.faq-accordion .accordion-item {
+    border: 1px solid #ead9c5;
+    border-radius: 12px !important;
+    overflow: hidden;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 12px #00000008;
+}
+
+.faq-accordion .accordion-button {
+    background: white;
+    color: #542817;
+    font-weight: 700;
+    padding: 20px;
+    box-shadow: none;
+}
+
+.faq-accordion .accordion-button:not(.collapsed) {
+    background: #5b2c18;
+    color: #e8bd70;
+}
+
+.faq-accordion .accordion-button::after {
+    filter: sepia(1);
+}
+
+.faq-accordion .accordion-body {
+    background: #fffdf9;
+    color: #777;
+    line-height: 1.8;
+    padding: 20px;
+}
+
+/* Help Banner */
+
+.faq-help {
+    background: #4b2417;
+    color: white;
+    padding: 40px 20px;
+    border-radius: 18px;
+    margin-top: 50px;
+    text-align: center;
+}
+
+.faq-help h3 {
+    color: #e8bd70;
+    font-weight: 800;
+}
+
+.faq-help p {
+    color: #eadbd1;
+}
+
+.faq-contact-btn {
+    display: inline-block;
+    background: #e8bd70;
+    color: #4b2417;
+    padding: 12px 27px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: .3s;
+}
+
+.faq-contact-btn:hover {
+    background: white;
+    color: #4b2417;
+    transform: translateY(-3px);
+}
+
+@media(max-width:576px) {
+    .faq-hero h2 {
+        font-size: 32px;
+    }
+
+    .faq-heading {
+        font-size: 28px;
+    }
+
+    .faq-accordion .accordion-button {
+        padding: 15px;
+        font-size: 14px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+<!-- Header -->
+
+<header class="header">
+    <div class="header-container">
+
+        <div class="logo-area">
+
+            <div class="logo">
+                <img src="../Images/logo.png"
+                alt="Bakerz Bite Logo"
+                class="rounded-circle"
+                width="45" height="45">
+            </div>
+
+            <div class="brand">
+                <h1>Bakerz Bite</h1>
+                <p>Where smiles are served daily.</p>
+            </div>
+
+        </div>
+
+    </div>
+</header>
+
+
+<!-- Navbar -->
+
+<nav class="navbar">
+    <div class="nav-container">
+
+        <a href="index.html">Home</a>
+        <a href="meun.html">Menu</a>
+        <a href="merchandise.html">Merchandise</a>
+        <a href="offers.html">Offers</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="feedback.html">Feedback</a>
+        <a href="about.html">About & Contact</a>
+        <a href="faq.html">FAQ</a>
+        <a href="sitemap.html">Site Map</a>
+
+    </div>
+</nav>
+
+
+<!-- Hero Section -->
+
+<section class="faq-hero">
+
+    <h2>Frequently Asked <span>Questions</span></h2>
+
+    <p class="mb-0">
+        Find answers to your questions about Bakerz Bite.
+    </p>
+
+</section>
+
+
+<!-- FAQ Section -->
+
+<section class="faq-section">
+
+    <div class="container">
+
+        <div class="text-center">
+
+            <span class="story-label"
+            style="color:#bd873e; letter-spacing:3px;">
+                WE ARE HERE TO HELP
+            </span>
+
+            <h2 class="faq-heading mt-2">
+                Have Any Questions?
+            </h2>
+
+            <p class="faq-subtitle">
+                Here are some common questions and their answers.
+            </p>
+
+        </div>
+
+
+        <div class="accordion faq-accordion" id="faqAccordion">
+
+            <!-- Question 1 -->
+
+            <div class="accordion-item">
+
+                <h2 class="accordion-header">
+
+                    <button class="accordion-button"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq1">
+
+                        <i class="bi bi-shop me-3"></i>
+                        What products does Bakerz Bite offer?
+
+                    </button>
+
+                </h2>
+
+                <div id="faq1"
+                class="accordion-collapse collapse show"
+                data-bs-parent="#faqAccordion">
+
+                    <div class="accordion-body">
+
+                        Bakerz Bite offers delicious cakes,
+                        pastries, cupcakes, traditional sweets,
+                        snacks and other bakery treats.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Question 2 -->
+
+            <div class="accordion-item">
+
+                <h2 class="accordion-header">
+
+                    <button class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq2">
+
+                        <i class="bi bi-cart-check me-3"></i>
+                        How can I place an order?
+
+                    </button>
+
+                </h2>
+
+                <div id="faq2"
+                class="accordion-collapse collapse"
+                data-bs-parent="#faqAccordion">
+
+                    <div class="accordion-body">
+
+                        You can explore our Menu page and contact
+                        us to place your bakery order.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Question 3 -->
+
+            <div class="accordion-item">
+
+                <h2 class="accordion-header">
+
+                    <button class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq3">
+
+                        <i class="bi bi-cake2 me-3"></i>
+                        Can I order a customized birthday cake?
+
+                    </button>
+
+                </h2>
+
+                <div id="faq3"
+                class="accordion-collapse collapse"
+                data-bs-parent="#faqAccordion">
+
+                    <div class="accordion-body">
+
+                        You can contact our bakery to discuss
+                        your preferred cake flavour, size,
+                        design and special message.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Question 4 -->
+
+            <div class="accordion-item">
+
+                <h2 class="accordion-header">
+
+                    <button class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq4">
+
+                        <i class="bi bi-truck me-3"></i>
+                        Is home delivery available?
+
+                    </button>
+
+                </h2>
+
+                <div id="faq4"
+                class="accordion-collapse collapse"
+                data-bs-parent="#faqAccordion">
+
+                    <div class="accordion-body">
+
+                        Please contact us to confirm delivery
+                        availability in your area.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Question 5 -->
+
+            <div class="accordion-item">
+
+                <h2 class="accordion-header">
+
+                    <button class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq5">
+
+                        <i class="bi bi-credit-card me-3"></i>
+                        What payment methods are accepted?
+
+                    </button>
+
+                </h2>
+
+                <div id="faq5"
+                class="accordion-collapse collapse"
+                data-bs-parent="#faqAccordion">
+
+                    <div class="accordion-body">
+
+                        Please contact us for information about
+                        available payment methods.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Question 6 -->
+
+            <div class="accordion-item">
+
+                <h2 class="accordion-header">
+
+                    <button class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq6">
+
+                        <i class="bi bi-clock me-3"></i>
+                        How can I know your opening hours?
+
+                    </button>
+
+                </h2>
+
+                <div id="faq6"
+                class="accordion-collapse collapse"
+                data-bs-parent="#faqAccordion">
+
+                    <div class="accordion-body">
+
+                        You can contact us through our
+                        About & Contact page to confirm
+                        our opening hours.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Question 7 -->
+
+            <div class="accordion-item">
+
+                <h2 class="accordion-header">
+
+                    <button class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq7">
+
+                        <i class="bi bi-gift me-3"></i>
+                        How does Spin & Win work?
+
+                    </button>
+
+                </h2>
+
+                <div id="faq7"
+                class="accordion-collapse collapse"
+                data-bs-parent="#faqAccordion">
+
+                    <div class="accordion-body">
+
+                        Click the gift icon in our navbar,
+                        open Spin & Win and spin the wheel
+                        for a chance to receive a special reward.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Question 8 -->
+
+            <div class="accordion-item">
+
+                <h2 class="accordion-header">
+
+                    <button class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq8">
+
+                        <i class="bi bi-chat-heart me-3"></i>
+                        How can I share my feedback?
+
+                    </button>
+
+                </h2>
+
+                <div id="faq8"
+                class="accordion-collapse collapse"
+                data-bs-parent="#faqAccordion">
+
+                    <div class="accordion-body">
+
+                        Visit our Feedback page and share
+                        your experience and suggestions
+                        with Bakerz Bite.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Help Banner -->
+
+        <div class="faq-help">
+
+            <i class="bi bi-question-circle"
+            style="font-size:40px; color:#e8bd70;"></i>
+
+            <h3 class="mt-3">Still Have Questions?</h3>
+
+            <p>
+                We are happy to help you.
+                Get in touch with our team!
+            </p>
+
+            <a href="about.html" class="faq-contact-btn">
+                Contact Us
+                <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Footer -->
+
+<footer class="text-center py-4"
+style="background:#32170f; color:white;">
+
+    <p class="mb-1">
+        © 2026 Bakerz Bite. All Rights Reserved.
+    </p>
+
+    <small style="color:#e8bd70;">
+        Where smiles are served daily.
+    </small>
+
+</footer>
+
+
+<script src="../assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
