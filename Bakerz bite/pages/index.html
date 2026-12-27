@@ -3,19 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home Page</title>
+    <title>Bakerz</title>
     <link rel="stylesheet" href="../assets/Style.css">
     <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet"
 href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
+
 <body>
      <header class="header"> 
         <div class="header-container">
 
             <div class="logo-area">
-                <div class="logo"><img src="../Images/logo.png"
-     alt="Bakerz Bite Logo"
+                <div class="logo"><img src="../Images/logo.png" alt="Bakerz Bite Logo"
      class="rounded-circle"
      width="45"
      height="45"></div>
@@ -25,8 +25,12 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
                     <p>Where smiles are served daily.</p>
                 </div>
             </div>
-
+<div class="visitor-counter">
+    <i class="bi bi-eye-fill"></i>
+    <span id="visitorCount">0</span>
+</div>
            </div>
+
     </header>
 
  <!-- navbar -->
@@ -42,14 +46,24 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
             <a href="about&contact.html">About & Contact</a>
             <a href="faq.html">FAQ</a>
             <a href="sitemap.html">Site Map</a>
-            <!-- Spin & Win Gift Icon -->
+            <!-- Spin & Win Gift -->
         <a href="#" class="gift-nav"
            data-bs-toggle="modal"
            data-bs-target="#spinModal">
             <i class="bi bi-gift-fill"></i>
             Spin & Win
         </a>
+<li class="nav-item">
+    <a class="nav-link" href="login.html">
+        <i class="bi bi-box-arrow-in-right"></i> Login
+    </a>
+</li>
 
+<li class="nav-item">
+    <a class="nav-link" href="signup.html">
+        <i class="bi bi-person-plus-fill"></i> Sign Up
+    </a>
+</li>
         </div>
     </nav>
 
@@ -122,23 +136,23 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
       </div>
     </div>
     <div class="carousel-item">
-      <img src="../Images/ChocolateCake.webp"
+      <img src="../Images/cake2.png"
      class="d-block w-100"
      style="height: 450px; object-fit: cover; object-position: center;"
      alt="Bakery">
       <div class="carousel-caption d-none d-md-block">
-        <h5>Second slide label</h5>
-        <p>Some representative placeholder content for the second slide.</p>
+        <h5>Cake</h5>
+        <p>Where Every Bite Brings Happiness!.</p>
       </div>
     </div>
     <div class="carousel-item">
-      <img src="../Images/slider03.png"
+      <img src="../Images/Todayspecial.png"
      class="d-block w-100"
      style="height: 450px; object-fit: cover; object-position: center;"
      alt="Bakery">
       <div class="carousel-caption d-none d-md-block">
-        <h5>Third slide label</h5>
-        <p>Some representative placeholder content for the third slide.</p>
+        <h5>Todayspecial</h5>
+        <p>Where Every Bite Brings Happiness!</p>
       </div>
     </div>
   </div>
@@ -708,11 +722,112 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
         </div>
 
     </div>
+    <!-- Home Icon in Footer -->
+<div class="footer-home">
+   <a href="index.html" class="footer-link">
+    <i class="bi bi-house-door-fill"></i> Home
+</a>
+</div>
 
 </footer>
 
+<!-- Chatbot -->
+<div class="chatbot">
+    <button class="chat-toggle" onclick="toggleChat()">
+        <i class="bi bi-chat-dots-fill"></i>
+    </button>
+
+    <div class="chat-box" id="chatBox">
+        <div class="chat-header">
+            <div>
+                <h5>Bakerz Bite</h5>
+                <small>How can we help you?</small>
+            </div>
+            <button onclick="toggleChat()">×</button>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="bot-message">
+                Hello! Welcome to Bakerz Bite 🍰
+                How can I help you?
+            </div>
+        </div>
+
+        <div class="chat-input">
+            <input type="text" id="userMessage"
+                   placeholder="Type your message..."
+                   onkeydown="if(event.key==='Enter') sendMessage()">
+            <button onclick="sendMessage()">
+                <i class="bi bi-send-fill"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+
    <script src="../assets/bootstrap/js/bootstrap.bundle.min.js">
     
+function toggleChat() {
+    const chat = document.getElementById("chatBox");
+
+    chat.style.display =
+        chat.style.display === "block" ? "none" : "block";
+}
+
+function sendMessage() {
+    const input = document.getElementById("userMessage");
+    const message = input.value.trim();
+    const chatMessages = document.getElementById("chatMessages");
+
+    if (message === "") return;
+
+    chatMessages.innerHTML +=
+        `<div class="user-message">${escapeHTML(message)}</div>`;
+
+    let reply = "Sorry! Please contact our bakery for more details. 😊";
+
+    const msg = message.toLowerCase();
+
+    if (msg.includes("hello") || msg.includes("hi")) {
+        reply = "Hello! Welcome to Bakerz Bite! 🍰";
+    } else if (msg.includes("menu") || msg.includes("cake")) {
+        reply = "We have delicious cakes, pastries and bakery items! Check our Menu page.";
+    } else if (msg.includes("price")) {
+        reply = "Please visit our Menu page to check product prices.";
+    } else if (msg.includes("offer") || msg.includes("discount")) {
+        reply = "Check our Offers page for exciting deals! 🎁";
+    } else if (msg.includes("order")) {
+        reply = "You can place your order through our Menu or Contact page. 🛒";
+    } else if (msg.includes("time") || msg.includes("open")) {
+        reply = "Please contact us to confirm our opening hours.";
+    } else if (msg.includes("thank")) {
+        reply = "You're welcome! Have a sweet day! ❤️";
+    }
+
+    setTimeout(() => {
+        chatMessages.innerHTML +=
+            `<div class="bot-message">${reply}</div>`;
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }, 500);
+
+    input.value = "";
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function escapeHTML(text) {
+    const div = document.createElement("div");
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+let visitors = localStorage.getItem("bakeryVisitors");
+
+visitors = visitors === null ? 1 : Number(visitors) + 1;
+
+localStorage.setItem("bakeryVisitors", visitors);
+
+document.getElementById("visitorCount").textContent = visitors;
+
    </script> 
 </body>
 </html>

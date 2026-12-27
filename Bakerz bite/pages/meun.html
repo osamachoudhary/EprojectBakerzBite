@@ -1,57 +1,107 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Bakerz Bite | Menu</title>
-
-    <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+    <title>Home Page</title>
     <link rel="stylesheet" href="../assets/Style.css">
+    <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
-
-<body style="background:#fffaf3;">
-
-    <!-- HEADER -->
-    <header class="header">
+<body>
+     <header class="header"> 
         <div class="header-container">
-            <div class="logo-area">
 
-                <div class="logo">
-                    <img src="../Images/logo.png"
-                         alt="Bakerz Bite Logo"
-                         class="rounded-circle"
-                         width="45" height="45">
-                </div>
+            <div class="logo-area">
+                <div class="logo"><img src="../Images/logo.png"
+     alt="Bakerz Bite Logo"
+     class="rounded-circle"
+     width="45"
+     height="45"></div>
 
                 <div class="brand">
                     <h1>Bakerz Bite</h1>
                     <p>Where smiles are served daily.</p>
                 </div>
-
             </div>
-        </div>
+
+           </div>
     </header>
 
-
-    <!-- NAVBAR -->
+ <!-- navbar -->
     <nav class="navbar">
         <div class="nav-container">
 
             <a href="index.html">Home</a>
-            <a href="menu.html">Menu</a>
-            <a href="merchandise.html">Merchandise</a>
+            <a href="meun.html">Menu</a>
+            <a href="#">Merchandise</a>
             <a href="offers.html">Offers</a>
             <a href="gallery.html">Gallery</a>
-            <a href="#feedback">Feedback</a>
-            <a href="#about">About & Contact</a>
-            <a href="#faq">FAQ</a>
-            <a href="#sitemap">Site Map</a>
+            <a href="feedback.html">Feedback</a>
+            <a href="about&contact.html">About & Contact</a>
+            <a href="faq.html">FAQ</a>
+            <a href="sitemap.html">Site Map</a>
+            <!-- Spin & Win Gift Icon -->
+        <a href="#" class="gift-nav"
+           data-bs-toggle="modal"
+           data-bs-target="#spinModal">
+            <i class="bi bi-gift-fill"></i>
+            Spin & Win
+        </a>
 
         </div>
     </nav>
 
+<!-- Spin & Win Popup -->
+<div class="modal fade" id="spinModal" tabindex="-1"
+     aria-labelledby="spinModalLabel" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content spin-popup">
+
+            <button type="button" class="btn-close"
+                data-bs-dismiss="modal" aria-label="Close"></button>
+
+            <div class="modal-body text-center">
+
+                <div class="gift-heading">
+                    <i class="bi bi-gift-fill"></i>
+                    <span>BAKERZ BITE REWARDS</span>
+                </div>
+
+                <h2 id="spinModalLabel">Spin & Win!</h2>
+
+                <p>One spin, one sweet surprise!</p>
+
+<div class="wheel-container">
+    <img src="../Images/spinwheel.png"
+         alt="Bakerz Bite Spin Wheel"
+         id="spinWheel">
+</div>
+
+                <button id="spinBtn" class="spin-btn">
+                    <i class="bi bi-stars"></i> SPIN NOW
+                </button>
+
+                <div id="spinResult" class="spin-result">
+                    Your lucky reward is waiting!
+                </div>
+
+                <div id="couponBox" style="display:none;">
+                    <p class="coupon-text">
+                        Your Coupon:
+                        <strong id="couponCode"></strong>
+                    </p>
+                    <button id="copyCoupon" class="copy-btn">
+                        <i class="bi bi-copy"></i> Copy Coupon
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
 
     <!-- MENU SECTION -->
     <section class="py-5">
@@ -457,7 +507,7 @@
                 </p>
 
                 <p style="color:#d5c4b7;">
-                    <strong>Phone:</strong> Your Phone Number
+                    <strong>Phone:</strong> 03282958028
                 </p>
 
                 <p style="color:#d5c4b7;">
@@ -499,8 +549,9 @@
 
 </footer>
 
-
-    <script src="../assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+   <script src="../assets/bootstrap/js/bootstrap.bundle.min.js">
+    
+   </script> 
 
 </body>
 </html>

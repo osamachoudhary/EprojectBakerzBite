@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakerz Bite | Sign Up</title>
+
+    <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/Style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+            background: #fff8ed;
+            font-family: Arial, sans-serif;
+        }
+
+        .auth-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 15px;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 450px;
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px #0002;
+        }
+
+        .auth-logo {
+            width: 75px;
+            height: 75px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .auth-card h2 {
+            color: #4b2615;
+            font-weight: bold;
+        }
+
+        .auth-card p {
+            color: #777;
+        }
+
+        .form-control {
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .auth-btn {
+            background: #4b2615;
+            color: #e8bd70;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .auth-btn:hover {
+            background: #8b4513;
+            color: white;
+        }
+
+        .auth-link {
+            color: #8b4513;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<section class="auth-section">
+    <div class="auth-card text-center">
+
+        <img src="../Images/logo.png" class="auth-logo" alt="Bakerz Bite">
+
+        <h2 class="mt-3">Create Account</h2>
+        <p>Join the Bakerz Bite family!</p>
+
+        <form id="signupForm">
+
+            <div class="mb-3 text-start">
+                <label class="form-label">Full Name</label>
+                <input type="text" id="signupName" class="form-control"
+                       placeholder="Enter your name" required>
+            </div>
+
+            <div class="mb-3 text-start">
+                <label class="form-label">Email Address</label>
+                <input type="email" id="signupEmail" class="form-control"
+                       placeholder="Enter your email" required>
+            </div>
+
+            <div class="mb-3 text-start">
+                <label class="form-label">Password</label>
+                <input type="password" id="signupPassword" class="form-control"
+                       placeholder="Create password" minlength="6" required>
+            </div>
+
+            <div class="mb-3 text-start">
+                <label class="form-label">Confirm Password</label>
+                <input type="password" id="confirmPassword" class="form-control"
+                       placeholder="Confirm password" required>
+            </div>
+
+            <button type="submit" class="btn auth-btn w-100">
+                Create Account <i class="bi bi-person-plus-fill"></i>
+            </button>
+
+        </form>
+
+        <p class="mt-4">
+            Already have an account?
+            <a href="login.html" class="auth-link">Login</a>
+        </p>
+
+        <a href="index.html" class="auth-link">
+            <i class="bi bi-house-door-fill"></i> Back to Home
+        </a>
+
+    </div>
+</section>
+
+<script>
+document.getElementById("signupForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("signupName").value.trim();
+    let email = document.getElementById("signupEmail").value.trim();
+    let password = document.getElementById("signupPassword").value;
+    let confirm = document.getElementById("confirmPassword").value;
+
+    if (password !== confirm) {
+        alert("Passwords do not match!");
+        return;
+    }
+
+    let user = {
+        name: name,
+        email: email,
+        password: password
+    };
+
+    localStorage.setItem("bakeryUser", JSON.stringify(user));
+
+    alert("Account Created Successfully! 🎉");
+
+    window.location.href = "login.html";
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,538 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Merchandise | Bakerz Bite</title>
+
+    <link rel="stylesheet" href="../assets/Style.css">
+    <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
+
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+
+/* Hero */
+
+.merch-hero {
+    background: linear-gradient(135deg, #32170f, #704126);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.merch-hero h2 {
+    font-size: 42px;
+    font-weight: 800;
+}
+
+.merch-hero span {
+    color: #e8bd70;
+}
+
+.merch-hero p {
+    color: #eadbd1;
+}
+
+/* Merchandise */
+
+.merch-section {
+    background: #fffaf3;
+    padding: 65px 20px;
+}
+
+.merch-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.merch-heading span {
+    color: #bd873e;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.merch-heading h2 {
+    color: #542817;
+    font-size: 35px;
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+.merch-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    height: 100%;
+    box-shadow: 0 5px 20px #00000010;
+    transition: .3s;
+}
+
+.merch-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px #54281720;
+}
+
+.merch-img {
+    height: 240px;
+    overflow: hidden;
+    position: relative;
+    background: #f3e7d8;
+}
+
+.merch-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.merch-card:hover .merch-img img {
+    transform: scale(1.08);
+}
+
+.merch-tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #e8bd70;
+    color: #542817;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.merch-body {
+    padding: 22px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    min-height: 190px;
+}
+
+.merch-body h5 {
+    color: #542817;
+    font-weight: 800;
+}
+
+.merch-body p {
+    color: #888;
+    font-size: 13px;
+}
+
+.merch-price {
+    color: #a16b2d;
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.merch-btn {
+    display: inline-block;
+    background: #542817;
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: .3s;
+    margin-top: auto;
+}
+
+.merch-btn:hover {
+    background: #bd873e;
+    color: white;
+}
+
+/* Banner */
+
+.merch-banner {
+    background: #4b2417;
+    padding: 45px 20px;
+    text-align: center;
+    color: white;
+}
+
+.merch-banner h2 {
+    color: #e8bd70;
+    font-weight: 800;
+}
+
+.merch-banner p {
+    color: #eadbd1;
+}
+
+.merch-banner a {
+    display: inline-block;
+    background: #e8bd70;
+    color: #4b2417;
+    padding: 12px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+@media(max-width:576px) {
+    .merch-hero h2 {
+        font-size: 32px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+<!-- Header -->
+
+<header class="header">
+    <div class="header-container">
+
+        <div class="logo-area">
+
+            <div class="logo">
+                <img src="../Images/logo.png"
+                alt="Bakerz Bite Logo"
+                class="rounded-circle"
+                width="45" height="45">
+            </div>
+
+            <div class="brand">
+                <h1>Bakerz Bite</h1>
+                <p>Where smiles are served daily.</p>
+            </div>
+
+        </div>
+
+    </div>
+</header>
+
+
+<!-- Navbar -->
+
+<nav class="navbar">
+    <div class="nav-container">
+
+        <a href="index.html">Home</a>
+        <a href="meun.html">Menu</a>
+        <a href="merchandise.html">Merchandise</a>
+        <a href="offers.html">Offers</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="feedback.html">Feedback</a>
+        <a href="about.html">About & Contact</a>
+        <a href="faq.html">FAQ</a>
+        <a href="sitemap.html">Site Map</a>
+
+        <a href="#" class="gift-nav"
+           data-bs-toggle="modal"
+           data-bs-target="#spinModal">
+            <i class="bi bi-gift-fill"></i> Spin & Win
+        </a>
+
+    </div>
+</nav>
+
+
+<!-- Hero -->
+
+<section class="merch-hero">
+
+    <h2>Our <span>Merchandise</span></h2>
+
+    <p class="mb-0">
+        Take a little sweetness of Bakerz Bite with you!
+    </p>
+
+</section>
+
+
+<!-- Products -->
+
+<section class="merch-section">
+
+    <div class="container">
+
+        <div class="merch-heading">
+
+            <span>BAKERZ BITE COLLECTION</span>
+
+            <h2>Shop Our Products</h2>
+
+            <p class="text-muted">
+                Explore our exclusive bakery merchandise.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <!-- Product 1 -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="merch-card">
+
+                    <div class="merch-img">
+
+                        <img src="../Images/T-shrit.png"
+                        alt="Bakerz Bite T-shirt">
+
+                        <span class="merch-tag">BEST SELLER</span>
+
+                    </div>
+
+                    <div class="merch-body">
+
+                        <h5>Branded T-Shirt</h5>
+
+                        <p>
+                            Stylish and comfortable
+                            Bakerz Bite printed T-shirt.
+                        </p>
+
+                        <div class="merch-price">Rs. 1,200</div>
+
+                        <a href="about.html" class="merch-btn">
+                            Order Now
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Product 2 -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="merch-card">
+
+                    <div class="merch-img">
+
+                        <img src="../Images/Coffeecup.png"
+                        alt="Bakerz Bite Mug">
+
+                    </div>
+
+                    <div class="merch-body">
+
+                        <h5>Special Coffee Mug</h5>
+
+                        <p>
+                            Enjoy your favourite drink
+                            with our branded coffee mug.
+                        </p>
+
+                        <div class="merch-price">Rs. 650</div>
+
+                        <a href="about.html" class="merch-btn">
+                            Order Now
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Product 3 -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="merch-card">
+
+                    <div class="merch-img">
+
+                        <img src="../Images/Cup.png"
+                        alt="Bakerz Bite Cap">
+
+                    </div>
+
+                    <div class="merch-body">
+
+                        <h5>Branded Cap</h5>
+
+                        <p>
+                            A trendy cap with our
+                            bakery brand identity.
+                        </p>
+
+                        <div class="merch-price">Rs. 800</div>
+
+                        <a href="about.html" class="merch-btn">
+                            Order Now
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Product 4 -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="merch-card">
+
+                    <div class="merch-img">
+
+                        <img src="../Images/merch-apron.jpg"
+                        alt="Bakerz Bite Apron">
+
+                    </div>
+
+                    <div class="merch-body">
+
+                        <h5>Bakery Apron</h5>
+
+                        <p>
+                            A comfortable apron for
+                            baking lovers and chefs.
+                        </p>
+
+                        <div class="merch-price">Rs. 950</div>
+
+                        <a href="about.html" class="merch-btn">
+                            Order Now
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Product 5 -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="merch-card">
+
+                    <div class="merch-img">
+
+                        <img src="../Images/merch-tote.jpg"
+                        alt="Bakerz Bite Tote Bag">
+
+                    </div>
+
+                    <div class="merch-body">
+
+                        <h5>Branded Tote Bag</h5>
+
+                        <p>
+                            Carry your essentials
+                            with our stylish tote bag.
+                        </p>
+
+                        <div class="merch-price">Rs. 550</div>
+
+                        <a href="about.html" class="merch-btn">
+                            Order Now
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Product 6 -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="merch-card">
+
+                    <div class="merch-img">
+
+                        <img src="../Images/box.png"
+                        alt="Bakerz Bite Gift Box">
+
+                        <span class="merch-tag">SPECIAL</span>
+
+                    </div>
+
+                    <div class="merch-body">
+
+                        <h5>Gift Box</h5>
+
+                        <p>
+                            A beautiful branded gift box
+                            for your special occasions.
+                        </p>
+
+                        <div class="merch-price">Rs. 1,000</div>
+
+                        <a href="about.html" class="merch-btn">
+                            Order Now
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Banner -->
+
+<section class="merch-banner">
+
+    <div class="container">
+
+        <h2>Love Bakerz Bite?</h2>
+
+        <p>
+            Explore our delicious menu and enjoy
+            something sweet today!
+        </p>
+
+        <a href="meun.html">
+            Explore Our Menu
+            <i class="bi bi-arrow-right"></i>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- Footer -->
+
+<footer class="text-center py-4"
+style="background:#32170f; color:white;">
+
+    <p class="mb-1">
+        © 2026 Bakerz Bite. All Rights Reserved.
+    </p>
+
+    <small style="color:#e8bd70;">
+        Where smiles are served daily.
+    </small>
+
+</footer>
+
+
+<script src="../assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
