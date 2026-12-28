@@ -33,6 +33,38 @@
     flex-wrap: nowrap;
 }
 
+.header-info {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: nowrap;
+}
+/* STICKY NAVBAR */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 9999;
+
+    background: #482923;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+
+    transition: all 0.3s ease;
+}
+
+/* Navbar links */
+
+.navbar a {
+    transition: 0.3s ease;
+}
+
+.navbar a:hover {
+    color: #e6ad55;
+}
+
 .info-item,
 .visitor-counter {
     display: flex;
@@ -55,12 +87,180 @@
     font-size: 17px;
 }
 
+/* ==============================
+   BAKERZ BITE PREMIUM HEADER
+============================== */
+
+.header {
+    background: linear-gradient(135deg, #482923, #633b32);
+    padding: 12px 0;
+    width: 100%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.header-container {
+    width: 95%;
+    max-width: 1250px;
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+/* LOGO AREA */
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    flex-shrink: 0;
+}
+
+.logo img {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border: 2px solid #e6ad55;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+
+.brand h1 {
+    color: #fff;
+    font-size: 25px;
+    font-family: Georgia, serif;
+    font-weight: 700;
+    margin: 0;
+}
+
+.brand p {
+    color: #f5dfc9;
+    font-size: 11px;
+    font-style: italic;
+    margin: 3px 0 0;
+}
+
+
+/* PREMIUM HEADER INFO */
+
+.header-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex: 1;
+    margin-left: 35px;
+    min-width: 0;
+    flex-wrap: nowrap;
+}
+
+/* DATE TIME WEATHER VISITOR */
+
+.info-item,
+.visitor-counter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 12px 17px;
+    min-height: 43px;
+
+    background: linear-gradient(145deg, #fffaf1, #f5e6d1);
+    border: 1px solid #dfbd8e;
+    border-radius: 30px;
+
+    color: #543326;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    box-shadow: 0 3px 8px rgba(0,0,0,0.10);
+
+    transition: all 0.3s ease;
+}
+
+/* ICON STYLE */
+
+.info-item i,
+.visitor-counter i {
+    color: #b77932;
+    font-size: 17px;
+}
+
+/* HOVER */
+
+.info-item:hover,
+.visitor-counter:hover {
+    transform: translateY(-3px);
+    background: #e6ad55;
+    color: white;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+}
+
+.info-item:hover i,
+.visitor-counter:hover i {
+    color: white;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .header-info {
+        margin-left: 10px;
+        gap: 8px;
+    }
+
+    .info-item,
+    .visitor-counter {
+        padding: 9px 11px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-info {
+        margin-left: 0;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+/* MOBILE
+
+@media (max-width: 768px) {
+
+    .header-container {
+        flex-direction: column;
+        gap: 15px;
+        padding: 8px 0;
+    }
+
+    .header-info {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .brand h1 {
+        font-size: 22px;
+    }
+}
+
 @media (max-width: 768px) {
     .header-info {
         flex-wrap: wrap;
         justify-content: center;
     }
 }
+
+@media (max-width: 768px) {
+    .header-info {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+} */
         /* Logo */
         .logo-area {
             display: flex;
