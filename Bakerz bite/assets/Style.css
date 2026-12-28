@@ -24,7 +24,43 @@
             align-items: center;
             justify-content: space-between;
         }
+.header-info {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: nowrap;
+}
 
+.info-item,
+.visitor-counter {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: #fff3e6;
+    color: #633b25;
+    padding: 10px 13px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.info-item i,
+.visitor-counter i {
+    color: #b77932;
+    font-size: 17px;
+}
+
+@media (max-width: 768px) {
+    .header-info {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
         /* Logo */
         .logo-area {
             display: flex;

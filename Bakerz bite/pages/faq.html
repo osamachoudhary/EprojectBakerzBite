@@ -25,6 +25,10 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
                     <p>Where smiles are served daily.</p>
                 </div>
             </div>
+            <div class="visitor-counter">
+    <i class="bi bi-eye-fill"></i>
+    <span id="visitorCount">0</span>
+</div>
 
            </div>
     </header>
@@ -238,49 +242,6 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
 </head>
 
 <body>
-
-<!-- Header -->
-
-<header class="header">
-    <div class="header-container">
-
-        <div class="logo-area">
-
-            <div class="logo">
-                <img src="../Images/logo.png"
-                alt="Bakerz Bite Logo"
-                class="rounded-circle"
-                width="45" height="45">
-            </div>
-
-            <div class="brand">
-                <h1>Bakerz Bite</h1>
-                <p>Where smiles are served daily.</p>
-            </div>
-
-        </div>
-
-    </div>
-</header>
-
-
-<!-- Navbar -->
-
-<nav class="navbar">
-    <div class="nav-container">
-
-        <a href="index.html">Home</a>
-        <a href="meun.html">Menu</a>
-        <a href="merchandise.html">Merchandise</a>
-        <a href="offers.html">Offers</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="feedback.html">Feedback</a>
-        <a href="about.html">About & Contact</a>
-        <a href="faq.html">FAQ</a>
-        <a href="sitemap.html">Site Map</a>
-
-    </div>
-</nav>
 
 
 <!-- Hero Section -->
@@ -726,7 +687,98 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.m
 </footer>
 
    <script src="../assets/bootstrap/js/bootstrap.bundle.min.js">
-    
+
+
+// ===============================
+// VISITOR COUNTER
+// ===============================
+
+let visitors = localStorage.getItem("visitorCount");
+
+if (visitors === null) {
+    visitors = 1;
+} else {
+    visitors = Number(visitors) + 1;
+}
+
+localStorage.setItem("visitorCount", visitors);
+
+document.getElementById("visitorCount").textContent = visitors;
+
+
+// ===============================
+// CHATBOT
+// ===============================
+
+function toggleChat() {
+    const chat = document.getElementById("chatBox");
+
+    chat.style.display =
+        chat.style.display === "block" ? "none" : "block";
+}
+
+function sendMessage() {
+
+    const input = document.getElementById("userMessage");
+    const message = input.value.trim();
+    const chatMessages = document.getElementById("chatMessages");
+
+    if (message === "") return;
+
+    chatMessages.innerHTML +=
+        `<div class="user-message">${escapeHTML(message)}</div>`;
+
+    let reply = "Sorry! Please contact our bakery for more details. 😊";
+
+    const msg = message.toLowerCase();
+
+    if (msg.includes("hello") || msg.includes("hi")) {
+        reply = "Hello! Welcome to Bakerz Bite! 🍰";
+    }
+    else if (msg.includes("menu") || msg.includes("cake")) {
+        reply = "We have delicious cakes, pastries and bakery items! Check our Menu page.";
+    }
+    else if (msg.includes("price")) {
+        reply = "Please visit our Menu page to check product prices.";
+    }
+    else if (msg.includes("offer") || msg.includes("discount")) {
+        reply = "Check our Offers page for exciting deals! 🎁";
+    }
+    else if (msg.includes("order")) {
+        reply = "You can place your order through our Menu or Contact page. 🛒";
+    }
+    else if (msg.includes("time") || msg.includes("open")) {
+        reply = "Please contact us to confirm our opening hours.";
+    }
+    else if (msg.includes("thank")) {
+        reply = "You're welcome! Have a sweet day! ❤️";
+    }
+
+    setTimeout(() => {
+        chatMessages.innerHTML +=
+            `<div class="bot-message">${reply}</div>`;
+
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    }, 500);
+
+    input.value = "";
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+
+// SECURITY
+function escapeHTML(text) {
+    const div = document.createElement("div");
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+
+
+
+   
+
    </script> 
 </body>
 </html>
