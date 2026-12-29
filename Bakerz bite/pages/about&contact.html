@@ -34,9 +34,34 @@
 </div>
 </header>
 
+<style>
+.menu-toggle { display:none; }
+.wheel-container { max-width:100%; }
+#spinWheel { width:min(260px, 65vw) !important; height:auto !important; aspect-ratio:1; }
+
+@media (max-width: 991px) {
+  .navbar .nav-container { flex-direction:column !important; align-items:stretch !important; width:100%; height:auto !important; padding:8px 12px; }
+  .menu-toggle { display:block; align-self:flex-end; background:#633b25; color:#fff; border:0; border-radius:10px; padding:6px 14px; font-weight:600; font-size:18px; }
+  #mainMenu.show, #mainMenu.collapsing { display:flex; flex-direction:column; width:100%; }
+  #mainMenu:not(.show):not(.collapsing) { display:none; }
+  #mainMenu a { display:block; width:100%; margin:3px 0 !important; padding:10px 14px; text-align:left; }
+}
+@media (min-width: 992px) {
+  #mainMenu { display:contents !important; }
+}
+@media (max-width: 480px) {
+  #spinModal .modal-dialog { margin:10px; }
+  #spinModal .modal-body { padding:20px 12px; }
+  #spinModal h2 { font-size:24px; }
+  #spinModal .spin-btn, #spinModal .copy-btn { width:100%; }
+}
+</style>
+
 <!-- navbar -->
 <nav class="navbar">
 <div class="nav-container">
+<button class="menu-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="Open menu"><i class="bi bi-list"></i> Menu</button>
+<div class="collapse" id="mainMenu">
 <a href="index.html">Home</a>
 <a href="meun.html">Menu</a>
 <a href="merchandise.html">Merchandise</a>
@@ -50,11 +75,12 @@
 <a href="login.html"><i class="bi bi-box-arrow-in-right"></i> Login</a>
 <a href="signup.html"><i class="bi bi-person-plus-fill"></i> Sign Up</a>
 </div>
+</div>
 </nav>
 
 <!-- Spin & Win Popup -->
 <div class="modal fade" id="spinModal" tabindex="-1" aria-labelledby="spinModalLabel" aria-hidden="true">
-<div class="modal-dialog modal-dialog-centered">
+<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
 <div class="modal-content spin-popup">
 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 <div class="modal-body text-center">
@@ -71,9 +97,7 @@
 </div>
 </div>
 </div>
-</div>
-
-<Style>
+</div><Style>
 /* ===== About Hero ===== */
 
 .about-hero {
