@@ -537,21 +537,25 @@
 }
 
 .wheel-container {
-    width: 330px;
+    width: 280px;
     max-width: 100%;
-    height: 330px;
+    aspect-ratio: 1 / 1;
+    height: auto !important;
+    margin: 25px auto !important;
     position: relative;
-    margin: 25px auto;
-    display: block;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 #spinWheel {
-    width: 100%;
-    height: 100%;
     display: block;
-    visibility: visible;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 auto !important;
+    position: static !important;
+    border-radius: 50%;
 }
-
 .spin-popup .modal-body {
     padding: 30px 20px;
 }
