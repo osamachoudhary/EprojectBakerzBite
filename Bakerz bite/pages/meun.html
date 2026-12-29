@@ -18,6 +18,10 @@
 .header-container .visitor-counter { position:static !important; transform:none !important; flex-shrink:0; }
 #spinModal { z-index:100001 !important; }
 .modal-backdrop { z-index:100000 !important; }
+.menu-card { border-radius:15px; overflow:hidden; transition:0.3s; }
+.menu-card:hover { transform:translateY(-6px); }
+.cart-btn { position:fixed; left:20px; bottom:20px; z-index:999; background:#633b25; color:#fff; border:0; border-radius:30px; padding:12px 20px; font-weight:700; }
+#cart { z-index:100001; }
 </style>
 </head>
 <body>
@@ -73,12 +77,6 @@
 </div>
 </div>
 
-<style>
-.menu-card { border-radius:15px; overflow:hidden; transition:0.3s; }
-.menu-card:hover { transform:translateY(-6px); }
-.cart-btn { position:fixed; left:20px; bottom:20px; z-index:999; background:#633b25; color:#fff; border:0; border-radius:30px; padding:12px 20px; font-weight:700; }
-#cart { z-index:100001; }
-</style>
 <section class="py-5" style="background:#fffaf3;">
 <div class="container">
 <div class="text-center mb-5">
@@ -233,10 +231,7 @@
 <button class="cart-btn" data-bs-toggle="offcanvas" data-bs-target="#cart"><i class="bi bi-cart3"></i> Cart (<span id="cartCount">0</span>)</button>
 <div class="offcanvas offcanvas-end" id="cart" tabindex="-1">
 <div class="offcanvas-header"><h5>Your Cart</h5><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
-<div class="offcanvas-body">
-<ul class="list-group mb-3" id="cartList"></ul>
-<h5>Total: Rs. <span id="cartTotal">0</span></h5>
-</div>
+<div class="offcanvas-body"></div>
 </div>
 
 <!-- FOOTER -->
@@ -392,22 +387,80 @@ getWeather();
 setInterval(getWeather, 900000);
 </script>
 <script>
-// CART
+// Bakerz Bite cart
+const WHATSAPP = "923282958028"; // order is number pe jayega
+
+document.head.insertAdjacentHTML("beforeend", `<style>
+#cart{background:#fffaf3;color:#382116}
+#cart .offcanvas-header{background:#633b25;color:#fff}
+#cart .btn-close{filter:invert(1)}
+#cart .offcanvas-body{display:flex;flex-direction:column;padding:0}
+#cartList{flex:1;overflow-y:auto;list-style:none;margin:0;padding:0 16px}
+.ci{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #ead9c6}
+.ci img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.ci-info{flex:1}
+.ci-info small{display:block;color:#806554;margin-bottom:6px}
+.qty{display:inline-flex;align-items:center;gap:10px;border:1px solid #d9bfa3;border-radius:30px;padding:2px 6px}
+.qty button{border:0;background:none;width:28px;height:28px;font-size:18px;color:#633b25}
+.ci-end{text-align:right;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}
+.ci-end button,.clear{border:0;background:none;color:#a23b32;font-size:14px}
+.empty{text-align:center;padding:60px 10px;color:#806554}
+.cart-foot{padding:16px;border-top:2px dashed #d9bfa3;background:#fff}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:800;margin-bottom:12px}
+.order{width:100%;border:0;border-radius:30px;padding:12px;background:#e6ad55;color:#382116;font-weight:700}
+.order:disabled{opacity:.5}
+</style>`);
+
+document.querySelector("#cart .offcanvas-body").innerHTML = `
+<ul id="cartList"></ul>
+<div class="cart-foot">
+<div class="total"><span>Total</span><span>Rs. <span id="cartTotal">0</span></span></div>
+<button class="order" id="orderBtn">Order on WhatsApp</button>
+<button class="clear w-100 mt-2" id="clearBtn">Clear cart</button>
+</div>`;
+
 let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+const $ = id => document.getElementById(id);
+const money = n => n.toLocaleString("en-PK");
+const total = () => cart.reduce((s, i) => s + i.qty * i.price, 0);
+const imageOf = name => document.querySelector(`.add-cart[data-name="${name}"]`)?.closest(".card").querySelector("img").src || "../Images/logo.png";
 
 function showCart() {
     localStorage.setItem("cart", JSON.stringify(cart));
-    byId("cartCount").textContent = cart.reduce((sum, item) => sum + item.qty, 0);
-    byId("cartTotal").textContent = cart.reduce((sum, item) => sum + item.qty * item.price, 0);
-    byId("cartList").innerHTML = cart.map((item, i) =>
-        `<li class="list-group-item d-flex justify-content-between">${item.name} x ${item.qty}
-        <button class="btn btn-sm btn-outline-danger" onclick="removeItem(${i})">Remove</button></li>`).join("");
+    $("cartCount").textContent = cart.reduce((s, i) => s + i.qty, 0);
+    $("cartTotal").textContent = money(total());
+    $("orderBtn").disabled = $("clearBtn").hidden = !cart.length;
+    $("cartList").innerHTML = cart.map((item, i) => `
+<li class="ci">
+  <img src="${imageOf(item.name)}" alt="">
+  <div class="ci-info"><strong>${item.name}</strong><small>Rs. ${money(item.price)} each</small>
+    <div class="qty">
+      <button data-i="${i}" data-step="-1" aria-label="Less">−</button><span>${item.qty}</span><button data-i="${i}" data-step="1" aria-label="More">+</button>
+    </div>
+  </div>
+  <div class="ci-end"><strong>Rs. ${money(item.qty * item.price)}</strong><button data-i="${i}" data-remove>Remove</button></div>
+</li>`).join("") || `<li class="empty"><i class="bi bi-cart3 fs-1"></i><p>Your cart is empty.<br>Add something sweet from the menu.</p></li>`;
 }
 
-function removeItem(i) {
-    cart.splice(i, 1);
+$("cartList").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const i = Number(b.dataset.i);
+    if ("remove" in b.dataset) cart.splice(i, 1);
+    else {
+        cart[i].qty += Number(b.dataset.step);
+        if (cart[i].qty < 1) cart.splice(i, 1);
+    }
     showCart();
-}
+});
+
+$("clearBtn").addEventListener("click", () => { cart = []; showCart(); });
+
+$("orderBtn").addEventListener("click", () => {
+    const lines = cart.map(i => `${i.name} x ${i.qty} = Rs. ${i.qty * i.price}`).join("\n");
+    const text = `Assalam o Alaikum, mera order:\n${lines}\nTotal: Rs. ${total()}`;
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`, "_blank");
+});
 
 document.querySelectorAll(".add-cart").forEach(button => button.addEventListener("click", () => {
     const { name, price } = button.dataset;
@@ -418,6 +471,7 @@ document.querySelectorAll(".add-cart").forEach(button => button.addEventListener
     button.textContent = "Added ✓";
     setTimeout(() => button.textContent = "Add to Cart", 1000);
 }));
+
 showCart();
 </script>
 </body>
